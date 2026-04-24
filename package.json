@@ -1,0 +1,14 @@
+{
+  "name": "exam-builder",
+  "version": "1.0.0",
+  "description": "Exam Builder - unified dev server",
+  "scripts": {
+    "dev": "start dev.bat",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
