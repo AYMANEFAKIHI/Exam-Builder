@@ -78,3 +78,27 @@ code {
   border-color: #3b82f6;
   background-color: #eff6ff;
 }
+
+/* ── Print optimization ──────────────────────────────────────────────────── */
+@media print {
+  header, footer, nav, .btn, .ai-panel, button, .toolbar { display: none !important; }
+  body { background: white !important; font-size: 11pt; }
+  .exam-page { width: 210mm; margin: 0 auto; padding: 15mm; }
+  .component { page-break-inside: avoid; break-inside: avoid; }
+  .exercise-header { page-break-after: avoid; break-after: avoid; }
+  table { page-break-inside: avoid; break-inside: avoid; }
+  h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+  @page { size: A4; margin: 15mm; }
+}
+
+/* ── Mobile responsive fixes ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .exam-editor-toolbar { flex-wrap: wrap; gap: 0.5rem; }
+  .exam-editor-toolbar button span { display: none; }
+  .component-sidebar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; max-height: 50vh; overflow-y: auto; border-radius: 1rem 1rem 0 0; box-shadow: 0 -4px 20px rgba(0,0,0,0.15); }
+  .ai-panel { width: 100% !important; right: 0; }
+}
+
+/* ── Component page-break prevention ─────────────────────────────────────── */
+.no-break { page-break-inside: avoid; break-inside: avoid; }
+.break-before { page-break-before: always; break-before: page; }

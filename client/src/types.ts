@@ -22,8 +22,15 @@ export interface RegisterData {
   institution?: string;
 }
 
-// Exam Component Types
-export type ComponentType = 'text' | 'table' | 'qcm' | 'image' | 'header' | 'trueFalse' | 'fillInBlanks' | 'writingArea' | 'exerciseHeader' | 'pageBreak' | 'geometry' | 'timeline' | 'matching';
+// Exam Component Types - full list
+export type ComponentType =
+  | 'text' | 'table' | 'qcm' | 'image' | 'header' | 'trueFalse'
+  | 'fillInBlanks' | 'writingArea' | 'exerciseHeader' | 'pageBreak'
+  | 'geometry' | 'timeline' | 'matching'
+  | 'wordBank' | 'shortAnswer' | 'numberedList' | 'readingPassage'
+  | 'mathFormula' | 'diagramLabeling' | 'graphAxes' | 'twoColumn'
+  | 'ordering' | 'audio' | 'qrCode' | 'rubric' | 'scratchpad'
+  | 'conditionalSection' | 'selfAssessment' | 'dictation';
 
 export interface BaseComponent {
   id: string;
@@ -171,20 +178,14 @@ export interface MatchingComponent extends BaseComponent {
   points?: number;
 }
 
-export type ExamComponent = 
-  | HeaderComponent 
-  | TextComponent 
-  | TableComponent 
-  | QCMComponent 
-  | ImageComponent
-  | TrueFalseComponent
-  | FillInBlanksComponent
-  | WritingAreaComponent
-  | ExerciseHeaderComponent
-  | PageBreakComponent
-  | GeometryComponent
-  | TimelineComponent
-  | MatchingComponent;
+export type ExamComponent =
+  | HeaderComponent | TextComponent | TableComponent | QCMComponent | ImageComponent
+  | TrueFalseComponent | FillInBlanksComponent | WritingAreaComponent | ExerciseHeaderComponent
+  | PageBreakComponent | GeometryComponent | TimelineComponent | MatchingComponent
+  | WordBankComponent | ShortAnswerComponent | NumberedListComponent | ReadingPassageComponent
+  | MathFormulaComponent | DiagramLabelingComponent | GraphAxesComponent | TwoColumnComponent
+  | OrderingComponent | AudioComponent | QRCodeComponent | RubricComponent | ScratchpadComponent
+  | ConditionalSectionComponent | SelfAssessmentComponent | DictationComponent;
 
 // Exam Types
 export interface Exam {
@@ -278,4 +279,155 @@ export interface CorrectionGrid {
   }>;
   totalPoints: number;
   studentScore?: number;
+}
+
+// ─── NEW COMPONENTS ───────────────────────────────────────────────────────────
+
+// Word Bank
+export interface WordBankComponent extends BaseComponent {
+  type: 'wordBank';
+  words: string[];
+  instruction?: string;
+  points?: number;
+}
+
+// Short Answer
+export interface ShortAnswerComponent extends BaseComponent {
+  type: 'shortAnswer';
+  question: string;
+  lineCount: number; // 1 or 2
+  points?: number;
+  latex?: boolean;
+}
+
+// Numbered List
+export interface NumberedListComponent extends BaseComponent {
+  type: 'numberedList';
+  title?: string;
+  items: string[];
+  style: 'decimal' | 'alpha' | 'roman';
+  points?: number;
+}
+
+// Reading Passage
+export interface ReadingPassageComponent extends BaseComponent {
+  type: 'readingPassage';
+  title?: string;
+  content: string;
+  source?: string;
+  lineNumbering: boolean;
+}
+
+// Math Formula (centered display)
+export interface MathFormulaComponent extends BaseComponent {
+  type: 'mathFormula';
+  formula: string;
+  caption?: string;
+  points?: number;
+}
+
+// Diagram Labeling
+export interface DiagramLabelingComponent extends BaseComponent {
+  type: 'diagramLabeling';
+  imageUrl: string;
+  caption?: string;
+  zones: { id: string; x: number; y: number; label?: string; showLabel: boolean }[];
+  points?: number;
+}
+
+// Graph / Coordinate Axes
+export interface GraphAxesComponent extends BaseComponent {
+  type: 'graphAxes';
+  xLabel: string;
+  yLabel: string;
+  xMin: number; xMax: number;
+  yMin: number; yMax: number;
+  gridStep: number;
+  width: number;
+  height: number;
+  instructions?: string;
+  points?: number;
+}
+
+// Two-Column Layout
+export interface TwoColumnComponent extends BaseComponent {
+  type: 'twoColumn';
+  leftComponents: ExamComponent[];
+  rightComponents: ExamComponent[];
+}
+
+// Ordering / Sequencing
+export interface OrderingComponent extends BaseComponent {
+  type: 'ordering';
+  question?: string;
+  items: { id: string; text: string }[];
+  points?: number;
+}
+
+// Audio Component
+export interface AudioComponent extends BaseComponent {
+  type: 'audio';
+  instruction: string;
+  listensAllowed: number;
+  transcriptHidden: boolean;
+  audioLabel?: string;
+  points?: number;
+}
+
+// QR Code
+export interface QRCodeComponent extends BaseComponent {
+  type: 'qrCode';
+  url: string;
+  caption?: string;
+  size: number;
+}
+
+// Rubric
+export interface RubricCriterion {
+  id: string;
+  label: string;
+  maxPoints: number;
+  descriptors: string[];
+}
+export interface RubricComponent extends BaseComponent {
+  type: 'rubric';
+  title?: string;
+  criteria: RubricCriterion[];
+  levels: string[];
+}
+
+// Scratchpad (calculation zone)
+export interface ScratchpadComponent extends BaseComponent {
+  type: 'scratchpad';
+  label: string;
+  height: number;
+  gridStyle: 'dots' | 'squares' | 'blank';
+}
+
+// Conditional Section (OR exercise)
+export interface ConditionalSectionComponent extends BaseComponent {
+  type: 'conditionalSection';
+  instruction: string;
+  separator: 'OU' | 'OR' | 'أو';
+  leftTitle: string;
+  rightTitle: string;
+  leftPoints: number;
+  rightPoints: number;
+}
+
+// Self-Assessment Grid
+export interface SelfAssessmentComponent extends BaseComponent {
+  type: 'selfAssessment';
+  title?: string;
+  criteria: { id: string; label: string }[];
+  levels: string[];
+  points?: number;
+}
+
+// Dictation block
+export interface DictationComponent extends BaseComponent {
+  type: 'dictation';
+  instruction: string;
+  lineCount: number;
+  points?: number;
 }

@@ -286,49 +286,46 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* About Developer Section - Personal Brand */}
+      {/* About Team Section */}
       <section id="about" className="py-24 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 text-white relative overflow-hidden">
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-full h-full" style={{backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px'}}></div>
         </div>
-        
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
           <span className="text-indigo-400 font-semibold text-sm uppercase tracking-wider">{t('about.sectionTitle')}</span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-8">{t('about.title')}</h2>
-          
-          <div className="bg-slate-800/60 backdrop-blur-xl rounded-3xl p-10 border border-slate-700/50 shadow-2xl">
-            <div className="w-28 h-28 bg-gradient-to-br from-indigo-500 via-violet-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl shadow-indigo-500/30 ring-4 ring-indigo-500/20">
-              <span className="text-4xl font-bold">AF</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">L'Équipe</h2>
+          <p className="text-slate-400 mb-12 max-w-xl mx-auto">Deux développeurs passionnés par l'EdTech, unis pour simplifier la création d'examens.</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            {/* Developer 1 — Aymane */}
+            <div className="bg-slate-800/60 backdrop-blur-xl rounded-3xl p-8 border border-slate-700/50 shadow-2xl hover:border-indigo-500/40 transition-all group">
+              <div className="w-24 h-24 bg-gradient-to-br from-indigo-500 via-violet-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-5 shadow-xl shadow-indigo-500/30 ring-4 ring-indigo-500/20 group-hover:scale-105 transition-transform">
+                <span className="text-3xl font-bold">AF</span>
+              </div>
+              <h3 className="text-xl font-bold mb-1">AYMANE FAKIHI</h3>
+              <p className="text-indigo-400 font-medium text-sm mb-4">{t('about.role')}</p>
+              <p className="text-slate-400 text-sm mb-6 leading-relaxed">
+                Développeur Full-Stack passionné par la création d'outils numériques qui simplifient le quotidien des professionnels de l'éducation.
+              </p>
+              <div className="flex flex-col sm:flex-row justify-center gap-3">
+                <a href="https://www.linkedin.com/in/aymane-fakihi-9a3435335/" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center space-x-2 rtl:space-x-reverse bg-[#0077B5] text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#006396] transition-all hover:scale-105 shadow-lg">
+                  <Linkedin className="w-4 h-4" />
+                  <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/AYMANEFAKIHI" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center space-x-2 rtl:space-x-reverse bg-slate-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-600 transition-all hover:scale-105">
+                  <Github className="w-4 h-4" />
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
-            
-            <h3 className="text-2xl font-bold mb-2">AYMANE FAKIHI</h3>
-            <p className="text-indigo-400 font-medium mb-6">{t('about.role')}</p>
-            
-            <p className="text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed text-lg">
-              {t('about.description')}
-            </p>
-            
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a
-                href="https://www.linkedin.com/in/aymane-fakihi-9a3435335/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center space-x-2 rtl:space-x-reverse bg-[#0077B5] text-white px-8 py-3 rounded-xl font-semibold hover:bg-[#006396] transition-all hover:scale-105 shadow-lg"
-              >
-                <Linkedin className="w-5 h-5" />
-                <span>{t('about.linkedin')}</span>
-              </a>
-              <a
-                href="https://github.com/AYMANEFAKIHI"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center space-x-2 rtl:space-x-reverse bg-slate-700 text-white px-8 py-3 rounded-xl font-semibold hover:bg-slate-600 transition-all hover:scale-105"
-              >
-                <Github className="w-5 h-5" />
-                <span>{t('about.github')}</span>
-              </a>
-            </div>
+
+
+
           </div>
         </div>
       </section>

@@ -27,12 +27,19 @@ export const initDatabase = async () => {
         components LONGTEXT NOT NULL,
         total_points DECIMAL(10,2) DEFAULT 0,
         tags LONGTEXT DEFAULT NULL,
+        share_token VARCHAR(36) NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (id),
+        UNIQUE KEY unique_share_token (share_token),
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
+
+    // Add share_token if table already exists without it
+    await conn.query(`
+      ALTER TABLE exams ADD COLUMN IF NOT EXISTS share_token VARCHAR(36) NULL;
+    `).catch(() => {});
 
     await conn.query(`
       CREATE TABLE IF NOT EXISTS question_bank (
@@ -61,6 +68,30 @@ export const initDatabase = async () => {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (id),
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS exam_versions (
+        id CHAR(36) NOT NULL,
+        exam_id CHAR(36) NOT NULL,
+        label VARCHAR(200) NOT NULL,
+        components LONGTEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS exam_scores (
+        id CHAR(36) NOT NULL,
+        exam_id CHAR(36) NOT NULL,
+        student_name VARCHAR(200) NOT NULL,
+        score DECIMAL(10,2) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 

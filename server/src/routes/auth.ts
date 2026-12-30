@@ -97,6 +97,20 @@ router.post('/login', async (req, res: Response) => {
   }
 });
 
+// POST /api/auth/refresh
+router.post('/refresh', async (req, res: Response) => {
+  const { token } = req.body;
+  if (!token) return res.status(400).json({ success: false, error: 'Token required' });
+  try {
+    // An expired token can be renewed for 7 days, then the user signs in again.
+    const decoded = jwt.verify(token, JWT_SECRET, { clockTolerance: 7 * 24 * 3600 }) as { userId: string };
+    const newToken = jwt.sign({ userId: decoded.userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES } as any);
+    res.json({ success: true, data: { token: newToken } });
+  } catch {
+    res.status(401).json({ success: false, error: 'Invalid token' });
+  }
+});
+
 // GET /api/auth/me
 router.get('/me', authenticateToken, async (req: AuthRequest, res: Response) => {
   let conn;

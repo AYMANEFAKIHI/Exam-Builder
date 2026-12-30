@@ -30,9 +30,15 @@ import authRoutes from './routes/auth';
 import examRoutes from './routes/exams';
 import questionRoutes from './routes/questions';
 import templateRoutes from './routes/templates';
+import versionsRouter from './routes/versions';
+import aiRoutes from './routes/ai';
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
+
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET is required in production');
+}
 
 console.log('📋 DB Config:', {
   host: process.env.DB_HOST || '(not set)',
@@ -52,12 +58,19 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/exams', examRoutes);
+app.use('/api/exams', versionsRouter);
 app.use('/api/question-bank', questionRoutes);
 app.use('/api/templates', templateRoutes);
+app.use('/api/ai', aiRoutes);
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
+
+// In production this server also serves the built client
+const clientDist = path.resolve(__dirname, '../../client/dist');
+app.use(express.static(clientDist));
+app.get(/^\/(?!api\/)/, (_req, res) => res.sendFile(path.join(clientDist, 'index.html')));
 
 const start = async () => {
   try {

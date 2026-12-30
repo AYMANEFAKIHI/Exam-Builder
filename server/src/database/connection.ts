@@ -24,6 +24,7 @@ export const pool = mysql.createPool({
   database: process.env.DB_NAME || 'exam_builder',
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
+  ssl: process.env.DB_SSL === 'true' ? {} : undefined, // most hosted MySQL services need it
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

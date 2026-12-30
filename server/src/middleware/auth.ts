@@ -19,6 +19,6 @@ export const authenticateToken = (req: AuthRequest, res: Response, next: NextFun
     req.userId = decoded.userId;
     next();
   } catch {
-    return res.status(403).json({ success: false, error: 'Invalid or expired token' });
+    return res.status(401).json({ success: false, error: 'Invalid or expired token' });
   }
 };

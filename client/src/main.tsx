@@ -5,25 +5,35 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import 'katex/dist/katex.min.css';
 import './index.css';
-import './i18n'; // Import i18n configuration
+import './i18n';
 import App from './App';
+import i18n from './i18n';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <BrowserRouter>
+function Root() {
+  const isRTL = i18n.language === 'ar';
+  return (
+    <>
       <App />
       <ToastContainer
-        position="top-right"
+        position={isRTL ? 'top-left' : 'top-right'}
         autoClose={3000}
         hideProgressBar={false}
         newestOnTop
         closeOnClick
-        rtl={false}
+        rtl={isRTL}
         pauseOnFocusLoss
         draggable
         pauseOnHover
         theme="colored"
       />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <Root />
     </BrowserRouter>
   </React.StrictMode>
 );
