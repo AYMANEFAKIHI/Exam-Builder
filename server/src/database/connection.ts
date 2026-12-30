@@ -18,13 +18,16 @@ for (const envPath of possibleEnvPaths) {
   }
 }
 
+// TIDB_* values are set by the TiDB Cloud integration on Vercel
+const { env } = process;
+
 export const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '3306'),
-  database: process.env.DB_NAME || 'exam_builder',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  ssl: process.env.DB_SSL === 'true' ? {} : undefined, // most hosted MySQL services need it
+  host: env.TIDB_HOST || env.DB_HOST || 'localhost',
+  port: parseInt(env.TIDB_PORT || env.DB_PORT || '3306'),
+  database: env.TIDB_DATABASE || env.DB_NAME || 'exam_builder',
+  user: env.TIDB_USER || env.DB_USER || 'root',
+  password: env.TIDB_PASSWORD || env.DB_PASSWORD || '',
+  ssl: env.TIDB_HOST || env.DB_SSL === 'true' ? {} : undefined, // most hosted MySQL services need it
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

@@ -38,14 +38,6 @@ if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET is required in production');
 }
 
-console.log('📋 DB Config:', {
-  host: process.env.DB_HOST || '(not set)',
-  port: process.env.DB_PORT || '(not set)',
-  database: process.env.DB_NAME || '(not set)',
-  user: process.env.DB_USER || '(not set)',
-  password: process.env.DB_PASSWORD ? '***' : '❌ NOT SET',
-});
-
 app.use(cors({
   origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
   credentials: true,
