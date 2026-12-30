@@ -95,6 +95,17 @@ export const initDatabase = async () => {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
+    // AI requests per user and per UTC day (routes/ai.ts)
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS ai_usage (
+        user_id CHAR(36) NOT NULL,
+        day DATE NOT NULL,
+        requests INT NOT NULL DEFAULT 0,
+        PRIMARY KEY (user_id, day),
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
     console.log('✅ Database ready');
   } catch (error) {
     console.error('❌ Database init failed:', error);

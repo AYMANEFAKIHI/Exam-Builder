@@ -1,5 +1,6 @@
 import type { ExamComponent } from '../types';
 import api from '../lib/api';
+import i18n from '../i18n';
 
 // AI calls go through our server, which holds the Groq key (server/src/routes/ai.ts)
 type AiMessage = { role: 'system' | 'user' | 'assistant'; content: string };
@@ -9,6 +10,7 @@ async function callAi(messages: AiMessage[]): Promise<string> {
     const { data } = await api.post('/api/ai/chat', { messages });
     return data.data.content;
   } catch (error: any) {
+    if (error.response?.status === 429) throw new Error(i18n.t('ai.dailyLimit'));
     throw new Error(error.response?.data?.error || error.message);
   }
 }

@@ -366,6 +366,7 @@
       "medium": "Moyen",
       "hard": "Difficile",
       "generateQCM": "Générer QCM",
+      "dailyLimit": "Limite quotidienne de l'IA atteinte. Réessayez demain.",
       "generateTrueFalse": "Générer Vrai/Faux",
       "generateFillBlanks": "Générer Texte à trous",
       "validate": "Valider l'examen",

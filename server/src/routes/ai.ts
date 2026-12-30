@@ -1,7 +1,20 @@
 import { Router, Response } from 'express';
+import { pool } from '../database/connection';
 import { AuthRequest, authenticateToken } from '../middleware/auth';
 
 const router = Router();
+const DAILY_LIMIT = 30;
+
+// Counts one request; false once today's limit is reached. The check and the
+// increment are one UPDATE, so parallel requests cannot exceed the limit.
+const takeDailyRequest = async (userId: string) => {
+  await pool.execute('INSERT IGNORE INTO ai_usage (user_id, day) VALUES (?, UTC_DATE())', [userId]);
+  const [result] = await pool.execute(
+    'UPDATE ai_usage SET requests = requests + 1 WHERE user_id = ? AND day = UTC_DATE() AND requests < ?',
+    [userId, DAILY_LIMIT]
+  ) as any[];
+  return result.affectedRows === 1;
+};
 
 // POST /api/ai/chat → forwards to Groq so the key never reaches the browser
 router.post('/chat', authenticateToken, async (req: AuthRequest, res: Response) => {
@@ -13,6 +26,9 @@ router.post('/chat', authenticateToken, async (req: AuthRequest, res: Response) 
   if (!process.env.GROQ_API_KEY) return res.status(503).json({ success: false, error: 'GROQ_API_KEY is not set on the server' });
 
   try {
+    if (!(await takeDailyRequest(req.userId!))) {
+      return res.status(429).json({ success: false, error: `Daily AI limit reached (${DAILY_LIMIT} requests)` });
+    }
     const groq = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.GROQ_API_KEY}` },

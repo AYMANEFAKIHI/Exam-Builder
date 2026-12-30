@@ -366,6 +366,7 @@
       "medium": "Medium",
       "hard": "Hard",
       "generateQCM": "Generate MCQ",
+      "dailyLimit": "You've reached today's AI limit. Try again tomorrow.",
       "generateTrueFalse": "Generate True/False",
       "generateFillBlanks": "Generate Fill-in-blanks",
       "validate": "Validate exam",
