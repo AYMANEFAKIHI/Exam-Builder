@@ -71,3 +71,5 @@ Un seul service Node suffit : le serveur sert aussi l'interface.
 - Installation et build : `npm run install:all && npm run build`
 - Démarrage : `npm start`
 - Variables : `NODE_ENV=production`, `JWT_SECRET`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_SSL=true` (MySQL hébergé), `GROQ_API_KEY`
+
+Sur Vercel, `vercel.json` publie l'interface et l'API (`api/index.ts`) ensemble : laissez « Root Directory » vide et ajoutez les mêmes variables au projet.
